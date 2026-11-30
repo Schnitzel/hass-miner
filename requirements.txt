@@ -78,7 +78,7 @@ bluetooth-auto-recovery==1.6.4
     # via habluetooth
 bluetooth-data-tools==1.29.18
     # via habluetooth
-boto3==1.43.24
+boto3==1.44.13
     # via pycognito
 botocore==1.43.24
     # via
