@@ -31,7 +31,7 @@ async def async_default_subnet(hass: HomeAssistant) -> str:
             )
             return str(network)
     except Exception as err:  # noqa: BLE001
-        _LOGGER.debug("Could not determine the default network: %s", err)
+        _LOGGER.debug(f"Could not determine the default network: {err}")
     return "192.168.1.0/24"
 
 
@@ -50,22 +50,22 @@ async def async_scan_subnet(subnet: str) -> dict[str, str]:
 async def async_discover_miners(hass: HomeAssistant) -> None:
     """Scan the default subnet and start flows for unconfigured miners."""
     subnet = await async_default_subnet(hass)
-    _LOGGER.debug("Scanning %s for ASIC miners", subnet)
+    _LOGGER.debug(f"Scanning {subnet} for ASIC miners")
     try:
         discovered = await async_scan_subnet(subnet)
     except Exception as err:  # noqa: BLE001
-        _LOGGER.debug("Automatic ASIC miner discovery failed on %s: %s", subnet, err)
+        _LOGGER.debug(f"Automatic ASIC miner discovery failed on {subnet}: {err}")
         return
 
-    _LOGGER.debug("Found %d supported ASIC miner(s) on %s", len(discovered), subnet)
+    _LOGGER.debug(f"Found {len(discovered)} supported ASIC miner(s) on {subnet}")
     configured_hosts = {
         entry.data.get(CONF_HOST) for entry in hass.config_entries.async_entries(DOMAIN)
     }
     for host, title in discovered.items():
         if host in configured_hosts:
-            _LOGGER.debug("Skipping configured ASIC miner at %s", host)
+            _LOGGER.debug(f"Skipping configured ASIC miner at {host}")
             continue
-        _LOGGER.debug("Starting discovery flow for %s", title)
+        _LOGGER.debug(f"Starting discovery flow for {title}")
         await hass.config_entries.flow.async_init(
             DOMAIN,
             context={"source": config_entries.SOURCE_INTEGRATION_DISCOVERY},
