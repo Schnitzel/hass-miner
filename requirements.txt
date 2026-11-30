@@ -37,7 +37,7 @@ annotatedyaml==1.0.2
     # via homeassistant
 anyio==4.13.0 ; sys_platform != 'emscripten'
     # via httpx2
-astral==2.2
+astral==3.2
     # via homeassistant
 async-interrupt==1.2.2
     # via
