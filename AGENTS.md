@@ -3,27 +3,32 @@
 ## Scope
 
 - This is a Home Assistant custom integration, not a standalone service.
-- Runtime code lives in `custom_components/miner/`; bootstrap is `__init__.py`, polling is in `coordinator.py`, and services are in `services.py`.
-- The integration exposes `sensor`, `switch`, and `number` platforms. `select.py` exists but is intentionally not registered.
-- Miner discovery and control use `pyasic`; the coordinator polls every 10 seconds.
+- Runtime code lives in `custom_components/miner/`; bootstrap is `__init__.py`, polling is in `coordinator.py`, discovery is in `discovery.py`, and configuration flows are in `config_flow.py`.
+- The integration exposes `sensor`, `binary_sensor`, `switch`, `button`, and `number` platforms. Miner actions are implemented in the entity platforms.
+- Miner discovery and control use `pyasic-rs` (imported as `pyasic_rs`), the Python bindings for `asic-rs`.
+- Polling defaults to 30 seconds and is configurable through entry options from 10 to 600 seconds; defaults and bounds live in `const.py`.
+- Startup discovery scans Home Assistant's default IPv4 subnet and starts confirmation flows for supported, unconfigured miners.
 
 ## Commands
 
-- `./scripts/setup` prepares the development environment.
-- `./scripts/develop` starts Home Assistant with the local `config/` directory.
-- `python3 -m ruff check .` is the non-mutating lint check.
-- `./scripts/lint` runs Ruff with `--fix` and modifies files; inspect the diff afterward.
-- `pre-commit install` and `pre-commit run --all-files` run repository hooks.
-- `python3 scripts/test_device_action_workmode.py` is the available device-action test. There is no conventional unit-test suite; most behavior requires a reachable physical or emulated miner.
+- Use the configured project interpreter and virtual environment for Python commands.
+- Prefer `uv sync` when available to install dependencies declared in `pyproject.toml` and synchronize the project environment. Otherwise, use `python -m pip install -r requirements.txt` with the project interpreter. CI currently uses pip.
+- `python -m ruff check .` is the non-mutating lint check.
+- `python -m unittest discover -s tests` runs the current coordinator, discovery, and sensor tests. Real miner communication and control still require a reachable physical or emulated miner.
+- `pre-commit install` installs repository hooks; `pre-commit run --all-files` runs them. Hooks include Ruff fixes, formatting, and Prettier and can modify files; inspect the diff afterward.
+- The local `uv-export` hook requires `uv` on `PATH` and regenerates `requirements.txt` from the project dependencies and `uv.lock`. After dependency changes, stage any updated lockfile and requirements file and retry the commit.
 
 ## CI and Dependencies
 
-- CI runs Ruff, HACS validation, and Hassfest; it does not provide a full integration test environment.
-- Check the Python-version mismatch before changing tooling: `pyproject.toml` requires `>=3.13.2,<3.14`, while one CI workflow uses Python 3.12.
-- Keep the `pyasic` version contract synchronized across `custom_components/miner/const.py`, `pyproject.toml`, and `requirements.txt`. Runtime code can reinstall the required version, so startup may need network access and package-install permissions.
+- CI runs Ruff, HACS validation, and Hassfest; it does not currently run the unit tests or provide a full integration test environment.
+- `pyproject.toml` declares the supported Python range; the Ruff CI workflow uses Python 3.14. Check these files before changing tooling.
+- Declare the runtime `pyasic-rs` requirement in `custom_components/miner/manifest.json` and keep its pin synchronized with `pyproject.toml` and `requirements.txt`. Home Assistant manages runtime dependency installation.
+- Integration release versions live in `manifest.json` and `pyproject.toml`; `.github/workflows/release.yml` updates both and generates the changelog and release tag.
+- Treat `requirements.txt` as generated output; change dependencies in `pyproject.toml` and regenerate it with `pre-commit run uv-export --all-files`.
 
 ## Safety
 
 - Do not commit `.venv`, Home Assistant databases, logs, `.storage`, `__pycache__`, credentials, or local runtime artifacts.
-- Never log miner credentials or full `pyasic` objects at debug level.
+- Never log miner credentials or full miner objects at debug level.
 - Read relevant integration code and preserve existing config-entry behavior before changing entity IDs, services, polling, or credential handling.
+- Preserve cached device profiles stored through Home Assistant's `Store`: they allow entries and entities to load while a miner is offline. Do not move profile updates into config-entry data, which can trigger reload loops.
