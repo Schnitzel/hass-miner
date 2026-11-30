@@ -1,3 +1,13 @@
+## [2.0.1] - 2026-11-30
+
+### 🧪 Testing
+
+- Add tests for relevant user functionality
+
+### ⚙️ Miscellaneous Tasks
+
+- Configure WhiteSource and update dependencies (#594)
+- Migrate config to v2 and add some lint rules
 ## [2.0.0] - 2026-11-16
 
 ### 🚀 Features
