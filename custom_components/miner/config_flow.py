@@ -62,7 +62,7 @@ async def _connect_and_title(ip: str, username: str = "", password: str = "") ->
 class AsicMinerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
     """Handle a config flow for ASIC Miner."""
 
-    VERSION = 1
+    VERSION = 2
 
     @staticmethod
     @callback

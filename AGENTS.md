@@ -11,6 +11,7 @@
 
 ## Commands
 
+- Prefer f-strings (`f"{value}"`) for Python string interpolation, including log messages, instead of `%` formatting or `.format()`. Preserve Home Assistant translation placeholders in JSON.
 - Use the configured project interpreter and virtual environment for Python commands.
 - Prefer `uv sync` when available to install dependencies declared in `pyproject.toml` and synchronize the project environment. Otherwise, use `python -m pip install -r requirements.txt` with the project interpreter. CI currently uses pip.
 - `python -m ruff check .` is the non-mutating lint check.
@@ -24,6 +25,7 @@
 - `pyproject.toml` declares the supported Python range; the Ruff CI workflow uses Python 3.14. Check these files before changing tooling.
 - Declare the runtime `pyasic-rs` requirement in `custom_components/miner/manifest.json` and keep its pin synchronized with `pyproject.toml` and `requirements.txt`. Home Assistant manages runtime dependency installation.
 - Integration release versions live in `manifest.json` and `pyproject.toml`; `.github/workflows/release.yml` updates both and generates the changelog and release tag.
+- Do not edit `CHANGELOG.md`; it is generated automatically by the release workflow.
 - Treat `requirements.txt` as generated output; change dependencies in `pyproject.toml` and regenerate it with `pre-commit run uv-export --all-files`.
 
 ## Safety

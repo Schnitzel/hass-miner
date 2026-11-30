@@ -181,8 +181,9 @@ class MinerCoordinator(DataUpdateCoordinator[MinerData]):
             if miner is None:
                 raise UpdateFailed(f"Could not identify miner at {self.ip}")
             if not await self._async_miner_is_valid(miner):
-                self.miner = None
-                raise UpdateFailed(f"Could not validate miner at {self.ip}")
+                _LOGGER.debug(
+                    f"Miner at {self.ip} failed revalidation after rediscovery, trying data retrieval"
+                )
 
         try:
             data = await miner.get_data()

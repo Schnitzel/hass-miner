@@ -68,6 +68,21 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
     return True
 
 
+async def async_migrate_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
+    """Migrate the address stored by 1.x while preserving existing settings."""
+    if entry.version > 2:
+        return False
+    if entry.version == 1:
+        data = dict(entry.data)
+        if CONF_HOST not in data:
+            if "ip" not in data:
+                return False
+            data[CONF_HOST] = data["ip"]
+        data.pop("ip", None)
+        hass.config_entries.async_update_entry(entry, data=data, version=2)
+    return True
+
+
 async def _async_reload_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
     """Reload the config entry when its options change."""
     await hass.config_entries.async_reload(entry.entry_id)
