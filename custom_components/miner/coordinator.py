@@ -23,6 +23,12 @@ class MinerCoordinator(DataUpdateCoordinator[MinerData]):
 
     miner: Miner | None = None
 
+    # Set by __init__.py when the platforms were set up without a reachable
+    # miner. The switch and button platforms only add their capability-gated
+    # entities (fault light, mining, restart) when they can probe the miner,
+    # so the entry is reloaded once on the first successful poll to add them.
+    reload_when_online: bool = False
+
     def __init__(
         self,
         hass: HomeAssistant,
@@ -35,6 +41,7 @@ class MinerCoordinator(DataUpdateCoordinator[MinerData]):
         self.ip = ip
         self.username = username
         self.password = password
+        self._entry_id = entry_id
 
         # ── Offline resilience: cached device profile ──────────────────────
         # Persisted via Store (NOT entry.data — writing entry.data would trigger
@@ -194,4 +201,11 @@ class MinerCoordinator(DataUpdateCoordinator[MinerData]):
 
         # Persist a fresh device profile so the entry can load offline next time.
         await self._async_store_profile(data)
+
+        if self.reload_when_online:
+            self.reload_when_online = False
+            _LOGGER.info(
+                f"Miner at {self.ip} is now reachable, reloading to add its controls"
+            )
+            self.hass.config_entries.async_schedule_reload(self._entry_id)
         return data
