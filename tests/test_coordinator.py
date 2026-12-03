@@ -15,6 +15,8 @@ def _coordinator_with_miner(miner) -> MinerCoordinator:
     coordinator.username = None
     coordinator.password = None
     coordinator.miner = miner
+    coordinator._entry_id = "entry"
+    coordinator.hass = Mock()
     coordinator._async_store_profile = AsyncMock()
     return coordinator
 
@@ -68,3 +70,43 @@ class MinerCoordinatorTest(unittest.IsolatedAsyncioTestCase):
             await coordinator._async_update_data()
 
         coordinator._async_store_profile.assert_not_awaited()
+
+    async def test_reloads_once_when_miner_comes_online(self) -> None:
+        """Controls skipped at setup are added by one reload on the first good poll."""
+        miner = AsyncMock()
+        miner.revalidate.return_value = True
+        miner.get_data.return_value = object()
+        coordinator = _coordinator_with_miner(miner)
+        coordinator.reload_when_online = True
+
+        await coordinator._async_update_data()
+        await coordinator._async_update_data()
+
+        coordinator.hass.config_entries.async_schedule_reload.assert_called_once_with(
+            "entry"
+        )
+        self.assertFalse(coordinator.reload_when_online)
+
+    async def test_no_reload_when_set_up_online(self) -> None:
+        """A miner reachable at setup already has its controls."""
+        miner = AsyncMock()
+        miner.revalidate.return_value = True
+        miner.get_data.return_value = object()
+        coordinator = _coordinator_with_miner(miner)
+
+        await coordinator._async_update_data()
+
+        coordinator.hass.config_entries.async_schedule_reload.assert_not_called()
+
+    @patch("custom_components.miner.coordinator.MinerFactory")
+    async def test_no_reload_while_offline(self, factory_cls: Mock) -> None:
+        """A failed poll keeps the reload pending for when the miner answers."""
+        factory_cls.return_value.get_miner = AsyncMock(return_value=None)
+        coordinator = _coordinator_with_miner(None)
+        coordinator.reload_when_online = True
+
+        with self.assertRaises(UpdateFailed):
+            await coordinator._async_update_data()
+
+        coordinator.hass.config_entries.async_schedule_reload.assert_not_called()
+        self.assertTrue(coordinator.reload_when_online)
