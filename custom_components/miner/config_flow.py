@@ -27,6 +27,7 @@ from .const import (
     MIN_SCAN_INTERVAL,
 )
 from .discovery import async_default_subnet, async_scan_subnet
+from .legacy_bosminer import async_get_legacy_miner
 
 CONF_SUBNET = "subnet"
 CONF_SELECTED_MINER = "selected_miner"
@@ -51,6 +52,8 @@ async def _connect_and_title(ip: str, username: str = "", password: str = "") ->
     """Connect to a miner and return (miner, title). Raises ConnectionError on failure."""
     factory = MinerFactory()
     miner = await factory.get_miner(ip)
+    if miner is None:
+        miner = await async_get_legacy_miner(ip)
     if miner is None:
         raise ConnectionError
     if username and password:

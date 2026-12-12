@@ -14,14 +14,15 @@ from pyasic_rs.data import MinerData
 from pyasic_rs.miner import Miner
 
 from .const import DEFAULT_SCAN_INTERVAL, DOMAIN
+from .legacy_bosminer import LegacyBosMiner, LegacyMinerData, async_get_legacy_miner
 
 _LOGGER = logging.getLogger(__name__)
 
 
-class MinerCoordinator(DataUpdateCoordinator[MinerData]):
+class MinerCoordinator(DataUpdateCoordinator[MinerData | LegacyMinerData]):
     """Coordinator that polls a single ASIC miner via pyasic-rs."""
 
-    miner: Miner | None = None
+    miner: Miner | LegacyBosMiner | None = None
 
     def __init__(
         self,
@@ -63,7 +64,7 @@ class MinerCoordinator(DataUpdateCoordinator[MinerData]):
         """
         self.profile = await self._store.async_load()
 
-    async def _async_store_profile(self, data: MinerData) -> None:
+    async def _async_store_profile(self, data: MinerData | LegacyMinerData) -> None:
         """Persist a fresh profile derived from a successful poll, if changed."""
         profile = {
             "mac": data.mac,
@@ -151,6 +152,8 @@ class MinerCoordinator(DataUpdateCoordinator[MinerData]):
         factory = MinerFactory()
         try:
             miner = await factory.get_miner(self.ip)
+            if miner is None:
+                miner = await async_get_legacy_miner(self.ip)
         except Exception as err:
             self.miner = None
             raise UpdateFailed(f"Error identifying miner at {self.ip}: {err}") from err
@@ -161,14 +164,14 @@ class MinerCoordinator(DataUpdateCoordinator[MinerData]):
         if self.username and self.password:
             miner.set_auth(self.username, self.password)
 
-    async def _async_miner_is_valid(self, miner: Miner) -> bool:
+    async def _async_miner_is_valid(self, miner: Miner | LegacyBosMiner) -> bool:
         """Return whether the miner is online and still has the expected type."""
         try:
             return await miner.revalidate() is True
         except Exception:
             return False
 
-    async def _async_update_data(self) -> MinerData:
+    async def _async_update_data(self) -> MinerData | LegacyMinerData:
         if self.miner is None:
             await self._async_setup()
         miner = self.miner

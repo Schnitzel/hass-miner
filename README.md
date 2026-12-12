@@ -18,7 +18,9 @@ Control and monitor your Bitcoin Miners from Home Assistant.
 
 When the integration loads, it automatically scans Home Assistant's default
 IPv4 subnet. Supported miners appear as discovered integrations and must be
-confirmed before they are added.
+confirmed before they are added. On a network larger than a /24, Home
+Assistant's own /24 is scanned first, so nearby miners show up within seconds.
+Scanning the rest of a larger network, such as a /16, takes much longer.
 
 Great for Heat Reusage, Solar Mining or any usecase where you don't need your miners running 24/7 or with a specific wattage.
 
@@ -38,6 +40,19 @@ Works great in coordination with [ESPHome](https://www.home-assistant.io/integra
 - Mara Firmware
 
 [Full list of supported miners](https://256foundation.github.io/asic-rs/supported-devices/#support-matrix).
+
+### Braiins OS+ before 21.09
+
+asic-rs identifies Braiins OS+ through its GraphQL API, which first shipped in
+21.09. Older releases, such as the 21.04 on many Antminer S9s, are read through
+their cgminer API on port 4028 instead, which needs no login. These miners have
+sensors only, because that API has no commands to set the power limit, pause,
+or restart.
+
+The cgminer API does not report a MAC address, so these miners' entities are
+keyed by IP address. If you upgrade one to 21.09 or later, asic-rs takes it
+over, controls included. Remove and re-add it afterwards, or you will get a
+duplicate device.
 
 **This component will set up the following platforms -**
 

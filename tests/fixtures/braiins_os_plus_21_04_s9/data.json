@@ -1,0 +1,478 @@
+{
+  "pools": [
+    {
+      "STATUS": [
+        {
+          "STATUS": "S",
+          "When": 1797091454,
+          "Code": 7,
+          "Msg": "3 Pool(s)",
+          "Description": "BOSminer bosminer-plus-am1-s9 0.7.0-52331c5f"
+        }
+      ],
+      "POOLS": [
+        {
+          "POOL": 0,
+          "URL": "stratum+tcp://pool.example.com:3333",
+          "Status": "Alive",
+          "Priority": 0,
+          "Quota": 1,
+          "Long Poll": "N",
+          "Getworks": 103,
+          "Accepted": 77,
+          "Rejected": 0,
+          "Works": 11888788,
+          "Discarded": 0,
+          "Stale": 0,
+          "Get Failures": 0,
+          "Remote Failures": 0,
+          "User": "worker.s9-0",
+          "Last Share Time": 1797091426,
+          "Diff1 Shares": 1425332,
+          "Proxy Type": "",
+          "Proxy": "",
+          "Difficulty Accepted": 10092544.0,
+          "Difficulty Rejected": 0.0,
+          "Difficulty Stale": 0.0,
+          "Last Share Difficulty": 131072.0,
+          "Work Difficulty": 131072.0,
+          "Has Stratum": true,
+          "Stratum Active": true,
+          "Stratum URL": "pool.example.com:3333",
+          "Stratum Difficulty": 131072.0,
+          "Has Vmask": true,
+          "Has GBT": false,
+          "Best Share": 131072,
+          "Pool Rejected%": 0.0,
+          "Pool Stale%": 0.0,
+          "Bad Work": 0,
+          "Current Block Height": 0,
+          "Current Block Version": 536870912,
+          "AsicBoost": true
+        },
+        {
+          "POOL": 1,
+          "URL": "stratum2+tcp://v2.stratum.braiins.com",
+          "Status": "Alive",
+          "Priority": 1,
+          "Quota": 1,
+          "Long Poll": "N",
+          "Getworks": 0,
+          "Accepted": 0,
+          "Rejected": 0,
+          "Works": 0,
+          "Discarded": 0,
+          "Stale": 0,
+          "Get Failures": 0,
+          "Remote Failures": 0,
+          "User": "worker.s9-1",
+          "Last Share Time": 0,
+          "Diff1 Shares": 0,
+          "Proxy Type": "",
+          "Proxy": "",
+          "Difficulty Accepted": 0.0,
+          "Difficulty Rejected": 0.0,
+          "Difficulty Stale": 0.0,
+          "Last Share Difficulty": 0.0,
+          "Work Difficulty": 0.0,
+          "Has Stratum": true,
+          "Stratum Active": false,
+          "Stratum URL": "v2.stratum.braiins.com",
+          "Stratum Difficulty": 0.0,
+          "Has Vmask": true,
+          "Has GBT": false,
+          "Best Share": 0,
+          "Pool Rejected%": 0.0,
+          "Pool Stale%": 0.0,
+          "Bad Work": 0,
+          "Current Block Height": 0,
+          "Current Block Version": 0,
+          "AsicBoost": true
+        },
+        {
+          "POOL": 2,
+          "URL": "stratum+tcp://stratum.braiins.com:3333",
+          "Status": "Alive",
+          "Priority": 2,
+          "Quota": 1,
+          "Long Poll": "N",
+          "Getworks": 0,
+          "Accepted": 0,
+          "Rejected": 0,
+          "Works": 0,
+          "Discarded": 0,
+          "Stale": 0,
+          "Get Failures": 0,
+          "Remote Failures": 0,
+          "User": "worker.s9-2",
+          "Last Share Time": 0,
+          "Diff1 Shares": 0,
+          "Proxy Type": "",
+          "Proxy": "",
+          "Difficulty Accepted": 0.0,
+          "Difficulty Rejected": 0.0,
+          "Difficulty Stale": 0.0,
+          "Last Share Difficulty": 0.0,
+          "Work Difficulty": 0.0,
+          "Has Stratum": true,
+          "Stratum Active": false,
+          "Stratum URL": "stratum.braiins.com:3333",
+          "Stratum Difficulty": 0.0,
+          "Has Vmask": true,
+          "Has GBT": false,
+          "Best Share": 0,
+          "Pool Rejected%": 0.0,
+          "Pool Stale%": 0.0,
+          "Bad Work": 0,
+          "Current Block Height": 0,
+          "Current Block Version": 0,
+          "AsicBoost": true
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "tunerstatus": [
+    {
+      "STATUS": [
+        {
+          "STATUS": "S",
+          "When": 1797091454,
+          "Code": 203,
+          "Msg": "Tuner Status",
+          "Description": "BOSminer bosminer-plus-am1-s9 0.7.0-52331c5f"
+        }
+      ],
+      "TUNERSTATUS": [
+        {
+          "PowerLimit": 900,
+          "ApproximateChainPowerConsumption": 723,
+          "ApproximateMinerPowerConsumption": 798,
+          "TunerChainStatus": [
+            {
+              "HashchainIndex": 6,
+              "TuningElapsed": 3804,
+              "StageElapsed": 3788,
+              "Status": "Stable",
+              "Iteration": 1,
+              "PowerLimitWatt": 241,
+              "ApproximatePowerConsumptionWatt": 241,
+              "TunerRunning": true,
+              "LoadedProfileCreatedOn": 1794938857
+            },
+            {
+              "HashchainIndex": 7,
+              "TuningElapsed": 3804,
+              "StageElapsed": 3788,
+              "Status": "Stable",
+              "Iteration": 1,
+              "PowerLimitWatt": 241,
+              "ApproximatePowerConsumptionWatt": 241,
+              "TunerRunning": true,
+              "LoadedProfileCreatedOn": 1792601968
+            },
+            {
+              "HashchainIndex": 8,
+              "TuningElapsed": 3804,
+              "StageElapsed": 3788,
+              "Status": "Stable",
+              "Iteration": 1,
+              "PowerLimitWatt": 241,
+              "ApproximatePowerConsumptionWatt": 241,
+              "TunerRunning": true,
+              "LoadedProfileCreatedOn": 1794930245
+            }
+          ],
+          "DynamicPowerScaling": {
+            "ScaledPowerLimit": 800
+          }
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "summary": [
+    {
+      "STATUS": [
+        {
+          "STATUS": "S",
+          "When": 1797091454,
+          "Code": 11,
+          "Msg": "Summary",
+          "Description": "BOSminer bosminer-plus-am1-s9 0.7.0-52331c5f"
+        }
+      ],
+      "SUMMARY": [
+        {
+          "Elapsed": 4006,
+          "MHS av": 10997531.950498626,
+          "MHS 5s": 10497123.209772257,
+          "MHS 1m": 10354038.992586616,
+          "MHS 5m": 10358673.014524782,
+          "MHS 15m": 10329724.32868967,
+          "Found Blocks": 0,
+          "Getworks": 103,
+          "Accepted": 77,
+          "Rejected": 0,
+          "Hardware Errors": 24,
+          "Utility": 1.1532700948577135,
+          "Discarded": 0,
+          "Stale": 0,
+          "Get Failures": 0,
+          "Local Work": 12130940,
+          "Remote Failures": 0,
+          "Network Blocks": 0,
+          "Total MH": 44059629948.23987,
+          "Work Utility": 140655.68622816112,
+          "Difficulty Accepted": 10092544.0,
+          "Difficulty Rejected": 0.0,
+          "Difficulty Stale": 0.0,
+          "Best Share": 131072,
+          "Device Hardware%": 0.0016493043028287632,
+          "Device Rejected%": 0.0,
+          "Pool Rejected%": 0.0,
+          "Pool Stale%": 0.0,
+          "Last getwork": 1797091454,
+          "MHS 24h": 466871.9426256787
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "temps": [
+    {
+      "STATUS": [
+        {
+          "STATUS": "S",
+          "When": 1797091454,
+          "Code": 201,
+          "Msg": "3 Temp(s)",
+          "Description": "BOSminer bosminer-plus-am1-s9 0.7.0-52331c5f"
+        }
+      ],
+      "TEMPS": [
+        {
+          "TEMP": 0,
+          "ID": 6,
+          "Board": 74.0,
+          "Chip": 89.0
+        },
+        {
+          "TEMP": 1,
+          "ID": 7,
+          "Board": 69.0,
+          "Chip": 78.9375
+        },
+        {
+          "TEMP": 2,
+          "ID": 8,
+          "Board": 72.0,
+          "Chip": 87.0
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "devs": [
+    {
+      "STATUS": [
+        {
+          "STATUS": "S",
+          "When": 1797091454,
+          "Code": 9,
+          "Msg": "3 ASC(s)",
+          "Description": "BOSminer bosminer-plus-am1-s9 0.7.0-52331c5f"
+        }
+      ],
+      "DEVS": [
+        {
+          "ASC": 0,
+          "Name": "",
+          "ID": 6,
+          "Enabled": "Y",
+          "Status": "Alive",
+          "Temperature": 0.0,
+          "MHS av": 3290093.6340812114,
+          "MHS 5s": 3586522.556368767,
+          "MHS 1m": 3433749.2482855967,
+          "MHS 5m": 3428486.190019219,
+          "MHS 15m": 3402122.5272025154,
+          "Accepted": 0,
+          "Rejected": 0,
+          "Hardware Errors": 8,
+          "Utility": 0.0,
+          "Last Share Pool": -1,
+          "Last Share Time": 1797091061,
+          "Total MH": 13180945393.778687,
+          "Diff1 Work": 479247,
+          "Difficulty Accepted": 0.0,
+          "Difficulty Rejected": 0.0,
+          "Last Share Difficulty": 131072.0,
+          "Last Valid Work": 1797091454,
+          "Device Hardware%": 0.0016692574934012165,
+          "Device Rejected%": 0.0,
+          "Device Elapsed": 4006,
+          "Hardware Error MHS 15m": 92.60060390188319,
+          "Nominal MHS": 3470477.824704
+        },
+        {
+          "ASC": 1,
+          "Name": "",
+          "ID": 7,
+          "Enabled": "Y",
+          "Status": "Alive",
+          "Temperature": 0.0,
+          "MHS av": 3995976.952910157,
+          "MHS 5s": 3360263.1379195563,
+          "MHS 1m": 3401468.078283257,
+          "MHS 5m": 3438311.4356560186,
+          "MHS 15m": 3446774.1268322407,
+          "Accepted": 0,
+          "Rejected": 0,
+          "Hardware Errors": 3,
+          "Utility": 0.0,
+          "Last Share Pool": -1,
+          "Last Share Time": 1797091422,
+          "Total MH": 16008889300.41856,
+          "Diff1 Work": 484965,
+          "Difficulty Accepted": 0.0,
+          "Difficulty Rejected": 0.0,
+          "Last Share Difficulty": 1024.0,
+          "Last Valid Work": 1797091454,
+          "Device Hardware%": 0.0006185975157123769,
+          "Device Rejected%": 0.0,
+          "Device Elapsed": 4006,
+          "Hardware Error MHS 15m": 43.404890459129284,
+          "Nominal MHS": 3470477.823792
+        },
+        {
+          "ASC": 2,
+          "Name": "",
+          "ID": 8,
+          "Enabled": "Y",
+          "Status": "Alive",
+          "Temperature": 0.0,
+          "MHS av": 3711648.4060901976,
+          "MHS 5s": 3565353.3619207675,
+          "MHS 1m": 3513489.9392992337,
+          "MHS 5m": 3492307.341286148,
+          "MHS 15m": 3480929.7485256717,
+          "Accepted": 0,
+          "Rejected": 0,
+          "Hardware Errors": 13,
+          "Utility": 0.0,
+          "Last Share Pool": -1,
+          "Last Share Time": 1797091426,
+          "Total MH": 14869795254.042624,
+          "Diff1 Work": 490923,
+          "Difficulty Accepted": 0.0,
+          "Difficulty Rejected": 0.0,
+          "Last Share Difficulty": 131072.0,
+          "Last Valid Work": 1797091454,
+          "Device Hardware%": 0.0026480029983541645,
+          "Device Rejected%": 0.0,
+          "Device Elapsed": 4006,
+          "Hardware Error MHS 15m": 134.29393469738312,
+          "Nominal MHS": 3467285.823792
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "devdetails": [
+    {
+      "STATUS": [
+        {
+          "STATUS": "S",
+          "When": 1797091454,
+          "Code": 69,
+          "Msg": "Device Details",
+          "Description": "BOSminer bosminer-plus-am1-s9 0.7.0-52331c5f"
+        }
+      ],
+      "DEVDETAILS": [
+        {
+          "DEVDETAILS": 0,
+          "Name": "Hash Chain 6",
+          "ID": 6,
+          "Driver": "",
+          "Kernel": "",
+          "Model": "Antminer S9",
+          "Device Path": "",
+          "Voltage": 7.9415130615234375,
+          "Frequency": 483218856,
+          "Chips": 63,
+          "Cores": 7182
+        },
+        {
+          "DEVDETAILS": 1,
+          "Name": "Hash Chain 7",
+          "ID": 7,
+          "Driver": "",
+          "Kernel": "",
+          "Model": "Antminer S9",
+          "Device Path": "",
+          "Voltage": 7.9415130615234375,
+          "Frequency": 483218856,
+          "Chips": 63,
+          "Cores": 7182
+        },
+        {
+          "DEVDETAILS": 2,
+          "Name": "Hash Chain 8",
+          "ID": 8,
+          "Driver": "",
+          "Kernel": "",
+          "Model": "Antminer S9",
+          "Device Path": "",
+          "Voltage": 7.9415130615234375,
+          "Frequency": 482774411,
+          "Chips": 63,
+          "Cores": 7182
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "fans": [
+    {
+      "STATUS": [
+        {
+          "STATUS": "S",
+          "When": 1797091454,
+          "Code": 202,
+          "Msg": "4 Fan(s)",
+          "Description": "BOSminer bosminer-plus-am1-s9 0.7.0-52331c5f"
+        }
+      ],
+      "FANS": [
+        {
+          "FAN": 0,
+          "ID": 0,
+          "Speed": 52,
+          "RPM": 1920
+        },
+        {
+          "FAN": 1,
+          "ID": 1,
+          "Speed": 52,
+          "RPM": 1920
+        },
+        {
+          "FAN": 2,
+          "ID": 2,
+          "Speed": 52,
+          "RPM": 0
+        },
+        {
+          "FAN": 3,
+          "ID": 3,
+          "Speed": 52,
+          "RPM": 0
+        }
+      ],
+      "id": 1
+    }
+  ],
+  "id": 1
+}
