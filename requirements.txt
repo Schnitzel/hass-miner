@@ -67,7 +67,7 @@ bleak==3.0.2
     #   bleak-retry-connector
     #   bluetooth-adapters
     #   habluetooth
-bleak-retry-connector==4.6.1
+bleak-retry-connector==4.7.1
     # via habluetooth
 bluetooth-adapters==2.4.0
     # via
