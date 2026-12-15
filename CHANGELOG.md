@@ -1,3 +1,8 @@
+## [2.0.4] - 2026-12-15
+
+### 🚀 Features
+
+- Add the ability to disable the background scan
 ## [2.0.3] - 2026-12-15
 
 ### ⚙️ Miscellaneous Tasks

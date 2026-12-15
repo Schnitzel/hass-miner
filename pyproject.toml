@@ -1,6 +1,6 @@
 [project]
 name = "hass-miner"
-version = "2.0.3"
+version = "2.0.4"
 description = "A home assistant integration for asic miners, using asic-rs"
 authors = [
     {name = "Michael Schmid", email = "michael@amazee.com"}

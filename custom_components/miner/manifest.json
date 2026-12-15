@@ -12,5 +12,5 @@
   "requirements": [
     "pyasic-rs==0.9.0"
   ],
-  "version": "2.0.3"
+  "version": "2.0.4"
 }
