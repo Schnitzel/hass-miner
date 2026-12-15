@@ -176,7 +176,7 @@ lru-dict==1.4.1
     # via homeassistant
 markupsafe==3.0.3
     # via jinja2
-mashumaro==3.22
+mashumaro==3.23
     # via webrtc-models
 meteorjson==3.13.0
     # via
