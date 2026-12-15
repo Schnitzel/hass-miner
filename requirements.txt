@@ -76,7 +76,7 @@ bluetooth-adapters==2.4.0
     #   habluetooth
 bluetooth-auto-recovery==1.6.4
     # via habluetooth
-bluetooth-data-tools==1.29.18
+bluetooth-data-tools==1.29.24
     # via habluetooth
 boto3==1.43.24
     # via pycognito
