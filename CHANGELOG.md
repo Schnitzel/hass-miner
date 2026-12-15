@@ -1,3 +1,8 @@
+## [2.0.2] - 2026-12-15
+
+### 🐛 Bug Fixes
+
+- Add controls once a miner that was offline at setup comes online
 ## [2.0.1] - 2026-11-30
 
 ### 🧪 Testing
