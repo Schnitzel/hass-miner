@@ -1,3 +1,15 @@
+## [2.0.3] - 2026-12-15
+
+### ⚙️ Miscellaneous Tasks
+
+- *(ci)* Update dependabot to update UV dependencies
+- Update pyasic-rs in manifest
+
+### 💼 Other
+
+- *(deps)* Bump actions/setup-python from 6 to 7
+- *(deps)* Bump actions/checkout from 6 to 7
+- *(deps)* Bump softprops/action-gh-release from 2 to 3
 ## [2.0.2] - 2026-12-15
 
 ### 🐛 Bug Fixes
