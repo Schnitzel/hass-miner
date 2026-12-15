@@ -271,7 +271,7 @@ requests==2.34.2
     #   pycognito
 ruff==0.17.7
     # via hass-miner
-s3transfer==0.18.0
+s3transfer==0.19.3
     # via boto3
 securetar==2026.10.0
     # via homeassistant
