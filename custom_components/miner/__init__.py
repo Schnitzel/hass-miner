@@ -8,12 +8,31 @@ from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import ConfigEntryNotReady
 from homeassistant.helpers import config_validation as cv
 from homeassistant.helpers.typing import ConfigType
+import voluptuous as vol
 
-from .const import CONF_SCAN_INTERVAL, DEFAULT_SCAN_INTERVAL, DOMAIN
+from .const import (
+    CONF_BACKGROUND_SCAN,
+    DEFAULT_BACKGROUND_SCAN,
+    CONF_SCAN_INTERVAL,
+    DEFAULT_SCAN_INTERVAL,
+    DOMAIN,
+)
 from .coordinator import MinerCoordinator
 from .discovery import async_discover_miners
 
-CONFIG_SCHEMA = cv.empty_config_schema(DOMAIN)
+CONFIG_SCHEMA = vol.Schema(
+    {
+        DOMAIN: vol.Schema(
+            {
+                vol.Optional(
+                    CONF_BACKGROUND_SCAN,
+                    default=DEFAULT_BACKGROUND_SCAN,
+                ): cv.boolean,
+            }
+        )
+    },
+    extra=vol.ALLOW_EXTRA,
+)
 
 PLATFORMS = [
     Platform.SENSOR,
@@ -24,12 +43,21 @@ PLATFORMS = [
 ]
 
 
-async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
-    """Set up automatic network discovery."""
-    hass.async_create_background_task(
-        async_discover_miners(hass),
-        "Discover ASIC miners",
-    )
+async def async_setup(
+    hass: HomeAssistant,
+    config: ConfigType,
+) -> bool:
+    """Set up optional automatic network discovery."""
+
+    if config.get(DOMAIN, {}).get(
+        CONF_BACKGROUND_SCAN,
+        DEFAULT_BACKGROUND_SCAN,
+    ):
+        hass.async_create_background_task(
+            async_discover_miners(hass),
+            "Discover ASIC miners",
+        )
+
     return True
 
 
